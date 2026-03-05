@@ -1,0 +1,85 @@
+<div class="app-wrapper">
+  <header class="app-header">
+    <div class="header-content">
+      <div>
+        <h1 class="app-title">Library management system</h1>
+        <p class="app-subtitle">Your Personal Book Collection</p>
+      </div>
+    </div>
+    <div class="book-count">{{ books.length }} {{ books.length === 1 ? 'book' : 'books' }}</div>
+  </header>
+
+  <main class="main-content">
+    <section class="form-card">
+      <h2 class="form-title">{{ editMode ? '✏️ Edit Book' : '+ Add New Book' }}</h2>
+      <div class="form-grid">
+        <div class="input-group">
+          <label for="newBook">Title</label>
+          <input id="newBook" placeholder="e.g. The Great Gatsby" [(ngModel)]="formTitle" />
+        </div>
+        <div class="input-group">
+          <label for="newAuthor">Author</label>
+          <input id="newAuthor" placeholder="e.g. F. Scott Fitzgerald" [(ngModel)]="formAuthor" />
+        </div>
+        <div class="input-group">
+          <label for="newGenre">Genre</label>
+          <input id="newGenre" placeholder="e.g. Fiction" [(ngModel)]="formGenre" />
+        </div>
+        <div class="input-group">
+          <label for="newDesc">Description</label>
+          <input id="newDesc" placeholder="Brief description..." [(ngModel)]="formDesc" />
+        </div>
+        <div class="input-group">
+          <label for="newPrice">Price ($)</label>
+          <input id="newPrice" placeholder="e.g. 14.99" type="number" [(ngModel)]="formPrice" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" (click)="editMode ? updateBook() : addBook()">
+          {{ editMode ? 'Save Changes' : 'Add Book' }}
+        </button>
+        <button class="btn btn-ghost" *ngIf="editMode" (click)="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+    </section>
+
+    <section class="books-section">
+      <h2 class="section-title">Collection</h2>
+
+      @if (books.length === 0) {
+        <div class="empty-state">
+          <span class="empty-icon">📭</span>
+          <p>Your collection is empty.</p>
+          <p class="empty-sub">Add your first book above to get started.</p>
+        </div>
+      }
+
+      <div class="books-grid">
+        @for (book of books; track book.id) {
+          <div class="book-card" [class.editing]="editingId === book.id">
+            <div class="book-spine"></div>
+            <div class="book-body">
+              <div class="book-info">
+                <h3 class="book-title">{{ book.title }}</h3>
+                <p class="book-meta">
+                  <span class="book-author">{{ book.author || 'Unknown Author' }}</span>
+                  <span class="meta-dot">·</span>
+                  <span class="book-genre-tag">{{ book.genre || 'Uncategorized' }}</span>
+                </p>
+                <p class="book-desc">{{ book.desc }}</p>
+                <span class="book-price">${{ book.price }}</span>
+              </div>
+              <div class="book-actions">
+                <button class="btn btn-edit" (click)="startEdit(book)">Edit</button>
+                <button class="btn btn-delete" (click)="deleteBook(book.id)">Delete</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  </main>
+</div>
+
+<router-outlet />
